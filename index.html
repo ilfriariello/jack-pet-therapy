@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PET THERAPY</title>
+<title>JACK-PET THERAPY</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chewy&family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -108,16 +108,16 @@ button:focus-visible{outline:4px solid var(--plum);outline-offset:3px}
 <main>
   <section class="screen on" id="intro">
     <div class="paws">🐾 🐱 🐶 🐾</div>
-    <h1 class="logo"><small>♥</small>PET<br>THERAPY</h1>
+    <h1 class="logo"><small>♥</small>JACK-PET<br>THERAPY</h1>
     <h2>Ciao Ele!</h2>
-    <p class="welcome">Benvenuta in PET THERAPY, l'app che ho pensato per te da usare tutte le volte che senti di aver bisogno di una ricarica di benessere</p>
+    <p class="welcome">Benvenuta in JACK-PET THERAPY, l'app che ho pensato per te da usare tutte le volte che senti di aver bisogno di una ricarica di benessere</p>
     <p class="warn">Attenzione: può creare dipendenza patologica, usare con moderazione</p>
     <p class="ready">Sei pronta?</p>
     <button class="play" id="start"><i>▶</i>INIZIAMO</button>
   </section>
 
   <section class="screen" id="menu">
-    <h1 class="logo" style="font-size:clamp(2rem,9vw,3rem)">PET THERAPY</h1>
+    <h1 class="logo" style="font-size:clamp(2rem,9vw,3rem)">JACK-PET THERAPY</h1>
         <div class="choice">
       <button class="c1" data-g="cat"><span>🐱</span>Gattini</button>
       <button class="c2" data-g="dog"><span>🐶</span>Canetti</button>
@@ -128,7 +128,7 @@ button:focus-visible{outline:4px solid var(--plum);outline-offset:3px}
   <section class="screen" id="machine">
     <div class="rig" id="rig">
       <div class="cabinet" id="cab">
-        <div class="top"><div class="label">PET THERAPY</div><div class="counter" id="cnt">000</div></div>
+        <div class="top"><div class="label">JACK-PET THERAPY</div><div class="counter" id="cnt">000</div></div>
         <div class="bulbs" id="bulbs"></div>
         <div class="window" id="win">🐾<img id="pic" alt="Foto coccolosa"></div>
         <div class="tray" id="tray"></div>
@@ -270,7 +270,7 @@ knob.addEventListener("pointerup",release);knob.addEventListener("pointercancel"
 knob.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setA(MAX,true);nextPhoto();setTimeout(()=>setA(REST,true),450)}});
 
 /* ---------- CONTATORE E JACKPOT ---------- */
-const JACKPOT_CHANCE=0.1; // 1 su 10: cambia qui la probabilità
+const JACKPOT_CHANCE=0.03; // 1 su 33: cambia qui la probabilità
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let count=0,curPP=null,envOpen=false;
 try{count=+localStorage.getItem("jp_count")||0}catch(e){}
