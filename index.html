@@ -47,9 +47,9 @@ button:focus-visible{outline:4px solid var(--plum);outline-offset:3px}
 @media (max-width:799px){#tracks.show:not(.open){display:none}}
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--plum);color:#fff;padding:8px 18px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none;z-index:6}
 .toast.on{opacity:1}
-.top{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
 .top .label{margin:0}
-.counter{font-family:'Courier New',monospace;font-weight:700;font-size:1.25rem;letter-spacing:3px;color:var(--mint);background:#140a24;border:2px solid #d9d2e8;border-radius:8px;padding:1px 9px;text-shadow:0 0 8px var(--mint);box-shadow:inset 0 2px 6px #000}
+.counter{font-family:'Courier New',monospace;font-weight:700;font-size:clamp(.95rem,4vw,1.25rem);letter-spacing:3px;color:var(--mint);background:#140a24;border:2px solid #d9d2e8;border-radius:8px;padding:1px 9px;text-shadow:0 0 8px var(--mint);box-shadow:inset 0 2px 6px #000}
 .counter.flash{animation:cf .45s}
 @keyframes cf{50%{color:#fff;text-shadow:0 0 14px #fff}}
 #veil{position:fixed;inset:0;background:rgba(42,20,66,.65);z-index:55;display:none;opacity:0;transition:opacity .3s}
@@ -68,11 +68,22 @@ button:focus-visible{outline:4px solid var(--plum);outline-offset:3px}
 #prize::after{content:"🐾";position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:1.3rem}
 @keyframes pop{from{transform:translate(-50%,-50%) rotate(-2deg) scale(.3);opacity:0}}
 #prize img{display:block;width:min(78vw,360px);height:min(78vw,360px);object-fit:cover;border-radius:4px;background:#eee}
-#prizeX{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:3px solid var(--plum);background:var(--gold);font:inherit;font-weight:700;cursor:pointer}
+#env.special .eback{background:linear-gradient(135deg,#ffb3d1,#e23a6d)}
+#env.special .efront{background:linear-gradient(135deg,#ff8fb9,#c9235a)}
+#env.special .eflap{background:linear-gradient(#ffb3d1,#e23a6d)}
+#env.special .seal{background:var(--gold);color:var(--ink)}
+#special{position:fixed;left:50%;top:50%;z-index:65;display:none;width:min(86vw,380px);transform:translate(-50%,-50%);text-align:center;padding:26px 20px 20px;border-radius:26px;background:linear-gradient(135deg,#fff1b0,#ffc93c 50%,#e89a00);border:4px solid var(--ink);outline:4px solid var(--gold);outline-offset:4px;box-shadow:0 14px 40px #0009;animation:pop2 .6s cubic-bezier(.3,1.4,.5,1)}
+@keyframes pop2{from{transform:translate(-50%,-50%) scale(.3);opacity:0}}
+.spt{font-family:'Chewy','Fredoka',cursive;font-size:clamp(1.7rem,8vw,2.3rem);line-height:1.05;color:var(--ink)}
+.spg{font-size:4rem;margin:8px 0;animation:wig 1.2s ease-in-out infinite}
+.spp{font-weight:700;font-size:1.1rem;margin:0 0 8px;color:var(--ink)}
+.spn{font-weight:600;opacity:.75}
+#giftBtn{left:12px;right:auto}
+#prizeX,#specialX{position:absolute;top:-14px;right:-14px;width:40px;height:40px;border-radius:50%;border:3px solid var(--plum);background:var(--gold);font:inherit;font-weight:700;cursor:pointer}
 /* slot */
 .rig{display:flex;align-items:stretch;justify-content:center;margin-top:6px}
 .cabinet{position:relative;z-index:1;flex:1;max-width:460px;background:linear-gradient(#5d3190,#3b1f5c);border:4px solid var(--gold);border-radius:30px 30px 18px 18px;padding:12px 16px 14px;box-shadow:0 10px 0 rgba(42,20,66,.4),inset 0 3px 0 rgba(255,255,255,.25)}
-.label{font-family:'Chewy',cursive;color:var(--gold);font-size:1.4rem;letter-spacing:3px;margin-bottom:6px}
+.label{font-family:'Chewy',cursive;color:var(--gold);font-size:clamp(.95rem,4.2vw,1.4rem);letter-spacing:1.5px;white-space:nowrap;margin-bottom:6px}
 .bulbs{display:flex;justify-content:space-between;padding:0 6px;margin-bottom:12px}
 .bulbs i{width:11px;height:11px;border-radius:50%;background:var(--gold);box-shadow:0 0 8px var(--gold)}
 .spinning .bulbs i{animation:blink .25s infinite alternate}
@@ -147,6 +158,8 @@ button:focus-visible{outline:4px solid var(--plum);outline-offset:3px}
 <div id="veil"></div>
 <div id="env" role="button" tabindex="0" aria-label="Apri la busta"><div class="envin"><div class="eback"></div><div class="efront"></div><div class="eflap"></div><div class="seal">♥</div></div></div>
 <div id="prize"><img id="prizeImg" alt="Un cucciolo di golden"><button id="prizeX" aria-label="Chiudi">✕</button></div>
+<div id="special"><div class="spt">HAI VINTO UN<br>PREMIO SPECIALE!</div><div class="spg">🎁</div><p class="spp">Fai uno screenshot di questa schermata e mandamelo per riscattarlo!</p><div class="spn" id="spN"></div><button id="specialX" aria-label="Chiudi">✕</button></div>
+<button class="mute" id="giftBtn" aria-label="Rivedi il premio speciale">🎁</button>
 <canvas id="conf"></canvas>
 <script>
 const $=id=>document.getElementById(id);
@@ -248,14 +261,14 @@ function fill(g){buf[g]=buf[g]||[];while(buf[g].length<3){const p=getPhoto(g);p.
 /* ---------- SLOT ---------- */
 let group=null,busy=false,tickT;
 async function nextPhoto(){
- if(busy)return;busy=true;bump();const jack=count>1&&Math.random()<JACKPOT_CHANCE;let landed=false;const pp=jack?puppy():null;if(pp)pp.catch(()=>{});$("err").textContent="";$("knob").classList.remove("nudge");
+ if(busy)return;busy=true;bump();const special=!wonSpecial&&count>=SPECIAL_MIN_PULLS&&(count>=SPECIAL_MIN_PULLS+SPECIAL_GUARANTEE||Math.random()<SPECIAL_CHANCE);const jack=special||(count>1&&Math.random()<JACKPOT_CHANCE);let landed=false;const pp=jack&&!special?puppy():null;if(pp)pp.catch(()=>{});$("err").textContent="";$("knob").classList.remove("nudge");
  const rig=$("rig"),win=$("win");rig.classList.add("spinning");win.classList.remove("land");win.classList.add("spin");
  S.spin();tickT=setInterval(S.tick,85);
  const wait=new Promise(r=>setTimeout(r,900));
  try{let u;try{u=await((buf[group]&&buf[group].shift())||getPhoto(group))}catch(e){u=await getPhoto(group)}await wait;$("pic").src=u;
   win.classList.remove("spin");void win.offsetWidth;win.classList.add("land");landed=true;if(!jack)S.win();fill(group)}
  catch(e){await wait;win.classList.remove("spin");$("err").textContent="Ops, la foto non è arrivata. Riprova con la leva!";S.err()}
- clearInterval(tickT);rig.classList.remove("spinning");if(jack&&landed)jackpot(pp).catch(closePrize);else busy=false}
+ clearInterval(tickT);rig.classList.remove("spinning");if(jack&&landed)jackpot(pp,special).catch(closePrize);else busy=false}
 
 const arm=$("arm"),knob=$("knob"),REST=-72,MAX=72;let drag=false,armed=true,lastTick=REST;
 function setA(a,anim){arm.style.transition=anim?"transform .5s cubic-bezier(.3,1.5,.5,1)":"none";arm.style.transform="rotate("+a+"deg)"}
@@ -270,10 +283,17 @@ knob.addEventListener("pointerup",release);knob.addEventListener("pointercancel"
 knob.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();setA(MAX,true);nextPhoto();setTimeout(()=>setA(REST,true),450)}});
 
 /* ---------- CONTATORE E JACKPOT ---------- */
-const JACKPOT_CHANCE=0.03; // 1 su 33: cambia qui la probabilità
+const JACKPOT_CHANCE=0.05;   // cucciolo: probabilità per ogni leva (0.05 = 1 su 20)
+const SPECIAL_MIN_PULLS=100; // premio speciale: leve minime prima che possa uscire
+const SPECIAL_CHANCE=0.1;    // premio speciale: probabilità per leva dopo il minimo (0.1 = 1 su 10)
+const SPECIAL_GUARANTEE=30;  // se non è ancora uscito, esce di sicuro dopo minimo + questo numero di leve
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
-let count=0,curPP=null,envOpen=false;
+let count=0,curPP=null,envOpen=false,curSpecial=false,wonSpecial=false,wonAt=0;
 try{count=+localStorage.getItem("jp_count")||0}catch(e){}
+const getF=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const setF=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+{const w=getF("jp_special");wonSpecial=!!w;wonAt=+w||0;if(wonSpecial)$("giftBtn").style.display="block"}
+function showSpecial(){$("spN").textContent="Dopo "+(wonAt||count)+" leve!";const v=$("veil");v.style.display="block";requestAnimationFrame(()=>v.style.opacity=1);$("special").style.display="block"}
 const showCount=()=>{$("cnt").textContent=String(count).padStart(3,"0")};showCount();
 function bump(){count++;try{localStorage.setItem("jp_count",count)}catch(e){}showCount();const c=$("cnt");c.classList.remove("flash");void c.offsetWidth;c.classList.add("flash")}
 async function puppy(){
@@ -290,13 +310,13 @@ function confetti(n){cv.width=innerWidth;cv.height=innerHeight;const cols=["#ffc
 function loop(){cc.clearRect(0,0,cv.width,cv.height);parts=parts.filter(p=>p.y<cv.height+30);
  parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;cc.save();cc.translate(p.x,p.y);cc.rotate(p.r);cc.fillStyle=p.c;cc.fillRect(-p.w/2,-p.h/2,p.w,p.h);cc.restore()});
  raf=parts.length?requestAnimationFrame(loop):0;if(!raf)cc.clearRect(0,0,cv.width,cv.height)}
-async function jackpot(pp){
- curPP=pp;envOpen=false;
+async function jackpot(pp,special){
+ curPP=pp;curSpecial=!!special;envOpen=false;
  const rig=$("rig"),env=$("env"),veil=$("veil"),cab=$("cab").getBoundingClientRect(),t=$("tray").getBoundingClientRect();
  rig.classList.add("spinning");S.fanfare();confetti(170);
  await sleep(1300);
  const W=140,H=96,left=t.left+t.width/2-W/2,top0=t.top+t.height/2-H/2,d1=cab.bottom-top0+6;
- env.className="";env.style.cssText="display:block;z-index:0;left:"+left+"px;top:"+top0+"px";
+ env.className=special?"special":"";env.style.cssText="display:block;z-index:0;left:"+left+"px;top:"+top0+"px";
  S.spin();
  await env.animate([{transform:"translateY(0)"},{transform:"translateY("+d1+"px)"}],{duration:900,easing:"ease-out",fill:"forwards"}).finished;
  env.style.zIndex=60;veil.style.display="block";requestAnimationFrame(()=>veil.style.opacity=1);
@@ -307,21 +327,24 @@ async function openEnv(){
  const env=$("env");if(envOpen||!env.classList.contains("ready"))return;envOpen=true;
  env.classList.remove("ready");env.classList.add("open");S.pop();
  await sleep(700);
- let url=null;try{url=await curPP}catch(e){}
- if(!url){try{url=await load(await SRC.golden())}catch(e){}}
- if(url)$("prizeImg").src=url;
+ let url=null;
+ if(!curSpecial){try{url=await curPP}catch(e){}
+  if(!url){try{url=await load(await SRC.golden())}catch(e){}}
+  if(url)$("prizeImg").src=url}
  env.style.transition="opacity .3s";env.style.opacity=0;
- $("prize").style.display="block";confetti(220);S.fanfare();
+ if(curSpecial){wonSpecial=true;wonAt=count;setF("jp_special",count);showSpecial();confetti(320);$("giftBtn").style.display="block"}
+ else{$("prize").style.display="block";confetti(220)}
+ S.fanfare();
  setTimeout(()=>{env.style.display="none"},300)}
 function closePrize(){
- $("prize").style.display="none";$("prizeImg").removeAttribute("src");
+ $("prize").style.display="none";$("special").style.display="none";$("prizeImg").removeAttribute("src");
  const env=$("env");env.getAnimations().forEach(a=>a.cancel());env.style.cssText="display:none";env.className="";
  const v=$("veil");v.style.opacity=0;setTimeout(()=>{v.style.display="none"},300);
  $("rig").classList.remove("spinning");busy=false}
 $("env").addEventListener("click",openEnv);
 $("env").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();openEnv()}});
-$("prizeX").onclick=closePrize;
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&$("prize").style.display==="block")closePrize()});
+$("prizeX").onclick=closePrize;$("specialX").onclick=closePrize;$("giftBtn").onclick=showSpecial;
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&($("prize").style.display==="block"||$("special").style.display==="block"))closePrize()});
 
 /* ---------- NAVIGAZIONE ---------- */
 $("tracks").innerHTML=T.map((t,i)=>`<button title="${t.n}" aria-label="Musica: ${t.n}" data-i="${i}">${t.e}</button>`).join("");
