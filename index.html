@@ -284,7 +284,7 @@ knob.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDe
 
 /* ---------- CONTATORE E JACKPOT ---------- */
 const JACKPOT_CHANCE=0.05;   // cucciolo: probabilità per ogni leva (0.05 = 1 su 20)
-const SPECIAL_MIN_PULLS=100; // premio speciale: leve minime prima che possa uscire
+const SPECIAL_MIN_PULLS=2; // premio speciale: leve minime prima che possa uscire
 const SPECIAL_CHANCE=0.1;    // premio speciale: probabilità per leva dopo il minimo (0.1 = 1 su 10)
 const SPECIAL_GUARANTEE=30;  // se non è ancora uscito, esce di sicuro dopo minimo + questo numero di leve
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
