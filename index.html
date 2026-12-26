@@ -17,10 +17,14 @@ main{width:100%;max-width:560px;text-align:center}
 .logo{font-family:'Chewy','Fredoka',cursive;font-size:clamp(2.8rem,13vw,4.6rem);line-height:.95;margin:0 0 14px;color:var(--gold);letter-spacing:2px;
  -webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:0 5px 0 var(--plum),0 9px 0 rgba(42,20,66,.25);transform:rotate(-3deg)}
 .logo small{display:block;font-size:.5em;color:var(--pink);letter-spacing:6px;margin-bottom:4px}
+.logo .l1{display:block}
+.logo .l2{display:inline-block;margin-top:12px;font-family:'Fredoka',system-ui,sans-serif;font-weight:700;font-size:.36em;letter-spacing:.34em;line-height:1;padding:.5em .8em .5em 1.15em;background:var(--pink);color:var(--ink);-webkit-text-stroke:0;text-shadow:none;border:3px solid var(--ink);border-radius:999px;box-shadow:0 5px 0 var(--plum);transform:rotate(2deg)}
+.logo.sm{font-size:clamp(2.2rem,11vw,3.2rem);margin-bottom:6px}
+.prize-info{margin:0 auto 24px;max-width:420px;padding:12px 16px;border:2px dashed var(--plum);border-radius:18px;background:#ffffff88;font-size:1.05rem;line-height:1.4}
 .paws{font-size:1.6rem;letter-spacing:10px;margin-bottom:6px}
 h2{font-size:2rem;margin:10px 0 8px;color:var(--plum)}
 .welcome{font-size:1.2rem;line-height:1.45;margin:0 auto;max-width:440px}
-.warn{font-size:.8rem;opacity:.75;margin:10px 0 26px;font-style:italic}
+.warn{font-size:.8rem;opacity:.75;margin:10px 0 16px;font-style:italic}
 .ready{font-family:'Chewy','Fredoka',cursive;font-size:2.2rem;margin:0 0 12px;color:var(--plum)}
 .play{font:inherit;font-weight:700;font-size:1.5rem;display:inline-flex;align-items:center;gap:14px;padding:12px 30px 12px 14px;border:0;border-radius:999px;background:var(--pink);color:var(--ink);cursor:pointer;box-shadow:0 7px 0 rgba(42,20,66,.4);transition:transform .1s,box-shadow .1s}
 .play i{width:48px;height:48px;border-radius:50%;background:var(--ink);color:var(--gold);display:grid;place-items:center;font-style:normal;font-size:1.3rem;padding-left:4px}
@@ -28,7 +32,7 @@ h2{font-size:2rem;margin:10px 0 8px;color:var(--plum)}
 .choice{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}
 .choice button{font:inherit;font-size:1.5rem;font-weight:700;padding:26px 10px;border:0;border-radius:26px;cursor:pointer;color:var(--ink);box-shadow:0 7px 0 rgba(42,20,66,.4);transition:transform .1s,box-shadow .1s}
 .choice span{display:block;font-size:2.8rem;margin-bottom:4px}
-.c1{background:var(--pink)}.c2{background:var(--gold)}.c3{background:var(--mint)}.c4{background:var(--lilac)}
+.c1{background:var(--pink)}.c2{background:#7cc8ff}.c3{background:var(--mint)}.c4{background:var(--lilac)}
 button:focus-visible{outline:4px solid var(--plum);outline-offset:3px}
 .mute{position:fixed;top:12px;right:12px;width:46px;height:46px;border-radius:50%;border:3px solid var(--plum);background:#fff;font-size:1.3rem;cursor:pointer;display:none;z-index:5}
 
@@ -47,7 +51,7 @@ button:focus-visible{outline:4px solid var(--plum);outline-offset:3px}
 @media (max-width:799px){#tracks.show:not(.open){display:none}}
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--plum);color:#fff;padding:8px 18px;border-radius:999px;font-weight:600;opacity:0;transition:opacity .3s;pointer-events:none;z-index:6}
 .toast.on{opacity:1}
-.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.top{display:flex;align-items:center;justify-content:center;margin-bottom:8px}
 .top .label{margin:0}
 .counter{font-family:'Courier New',monospace;font-weight:700;font-size:clamp(.95rem,4vw,1.25rem);letter-spacing:3px;color:var(--mint);background:#140a24;border:2px solid #d9d2e8;border-radius:8px;padding:1px 9px;text-shadow:0 0 8px var(--mint);box-shadow:inset 0 2px 6px #000}
 .counter.flash{animation:cf .45s}
@@ -119,16 +123,17 @@ button:focus-visible{outline:4px solid var(--plum);outline-offset:3px}
 <main>
   <section class="screen on" id="intro">
     <div class="paws">🐾 🐱 🐶 🐾</div>
-    <h1 class="logo"><small>♥</small>JACK-PET<br>THERAPY</h1>
+    <h1 class="logo"><small>♥</small><span class="l1">JACK-PET</span><span class="l2">THERAPY</span></h1>
     <h2>Ciao Ele!</h2>
     <p class="welcome">Benvenuta in JACK-PET THERAPY, l'app che ho pensato per te da usare tutte le volte che senti di aver bisogno di una ricarica di benessere</p>
     <p class="warn">Attenzione: può creare dipendenza patologica, usare con moderazione</p>
+    <p class="prize-info">🎁 Tira la leva e lasciati sorprendere: ogni tanto può spuntare una busta con un premio. E con un po' di fortuna e tanta costanza, potresti vincere quello speciale!</p>
     <p class="ready">Sei pronta?</p>
     <button class="play" id="start"><i>▶</i>INIZIAMO</button>
   </section>
 
   <section class="screen" id="menu">
-    <h1 class="logo" style="font-size:clamp(2rem,9vw,3rem)">JACK-PET THERAPY</h1>
+    <h1 class="logo sm"><span class="l1">JACK-PET</span><span class="l2">THERAPY</span></h1>
         <div class="choice">
       <button class="c1" data-g="cat"><span>🐱</span>Gattini</button>
       <button class="c2" data-g="dog"><span>🐶</span>Canetti</button>
@@ -139,7 +144,7 @@ button:focus-visible{outline:4px solid var(--plum);outline-offset:3px}
   <section class="screen" id="machine">
     <div class="rig" id="rig">
       <div class="cabinet" id="cab">
-        <div class="top"><div class="label">JACK-PET THERAPY</div><div class="counter" id="cnt">000</div></div>
+        <div class="top"><div class="counter" id="cnt">000</div></div>
         <div class="bulbs" id="bulbs"></div>
         <div class="window" id="win">🐾<img id="pic" alt="Foto coccolosa"></div>
         <div class="tray" id="tray"></div>
@@ -261,7 +266,7 @@ function fill(g){buf[g]=buf[g]||[];while(buf[g].length<3){const p=getPhoto(g);p.
 /* ---------- SLOT ---------- */
 let group=null,busy=false,tickT;
 async function nextPhoto(){
- if(busy)return;busy=true;bump();const special=!wonSpecial&&count>=SPECIAL_MIN_PULLS&&(count>=SPECIAL_MIN_PULLS+SPECIAL_GUARANTEE||Math.random()<SPECIAL_CHANCE);const jack=special||(count>1&&Math.random()<JACKPOT_CHANCE);let landed=false;const pp=jack&&!special?puppy():null;if(pp)pp.catch(()=>{});$("err").textContent="";$("knob").classList.remove("nudge");
+ if(busy)return;busy=true;bump();const special=!wonSpecial&&count>=SPECIAL_MIN_PULLS&&Math.random()<SPECIAL_CHANCE;const jack=special||(count>1&&Math.random()<JACKPOT_CHANCE);let landed=false;const pp=jack&&!special?puppy():null;if(pp)pp.catch(()=>{});$("err").textContent="";$("knob").classList.remove("nudge");
  const rig=$("rig"),win=$("win");rig.classList.add("spinning");win.classList.remove("land");win.classList.add("spin");
  S.spin();tickT=setInterval(S.tick,85);
  const wait=new Promise(r=>setTimeout(r,900));
@@ -284,9 +289,8 @@ knob.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDe
 
 /* ---------- CONTATORE E JACKPOT ---------- */
 const JACKPOT_CHANCE=0.05;   // cucciolo: probabilità per ogni leva (0.05 = 1 su 20)
-const SPECIAL_MIN_PULLS=2; // premio speciale: leve minime prima che possa uscire
-const SPECIAL_CHANCE=0.1;    // premio speciale: probabilità per leva dopo il minimo (0.1 = 1 su 10)
-const SPECIAL_GUARANTEE=30;  // se non è ancora uscito, esce di sicuro dopo minimo + questo numero di leve
+const SPECIAL_MIN_PULLS=200; // premio speciale: leve minime prima che possa uscire
+const SPECIAL_CHANCE=0.05;   // premio speciale: probabilità per leva dopo il minimo (0.05 = 1 su 20)
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 let count=0,curPP=null,envOpen=false,curSpecial=false,wonSpecial=false,wonAt=0;
 try{count=+localStorage.getItem("jp_count")||0}catch(e){}
